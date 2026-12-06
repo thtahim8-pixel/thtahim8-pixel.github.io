@@ -237,3 +237,47 @@ body.admin #swup{display:none}
 .cvlist li{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;padding:1rem 0;border-bottom:2px dashed #ccc}
 .cvlist .cvname{flex:1;min-width:160px;font:800 1.15rem "Bricolage Grotesque",sans-serif;color:#111;word-break:break-all}
 .cvlist .swempty{color:#777;border:0}
+
+/* About photo: smaller, whole poster visible */
+.portrait{width:100%;max-width:340px;justify-self:center}
+.portrait img{height:auto;aspect-ratio:1139/1381;object-fit:contain;border-radius:10px}
+
+/* glass hover on all options */
+nav a:not(.btn),.soc a,.chips li,.svc li,.edu article,.sk>div,.stats div,.pcard,.swcard .cov,.cvlist li{transition:background .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease,color .25s ease}
+nav a:not(.btn){padding:.35rem .9rem;border-radius:999px;border:1px solid transparent}
+nav a:not(.btn):hover,nav a:not(.btn):focus-visible{text-decoration:none;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff}
+.btn{transition:background .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease,color .25s ease}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.12);color:var(--fg);border-color:rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 22px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn.fill:hover{background:rgba(255,106,0,.72);color:#fff;border-color:rgba(255,190,140,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 26px rgba(255,106,0,.35)}
+.soc a:hover{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 6px 16px rgba(0,0,0,.4);transform:translateY(-2px)}
+.chips li:hover{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transform:translateY(-2px)}
+.svc li{padding-left:.8rem;padding-right:.8rem;border-radius:10px}
+.svc li:hover{background:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);color:var(--pop)}
+.sk>div,.edu article{border-radius:12px;border:1px solid transparent}
+.sk>div{padding:.9rem 1rem}
+.sk>div:hover,.edu article:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 22px rgba(0,0,0,.3)}
+.stats div:hover{background:rgba(255,255,255,.07)}
+.pcard:hover{border-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 26px rgba(0,0,0,.45);transform:translateY(-3px)}
+.swcard a:hover .cov{box-shadow:0 10px 26px rgba(0,0,0,.35);transform:translateY(-3px)}
+/* white pages: soft tinted glass */
+.pview .btn:hover{background:rgba(255,106,0,.10);color:#111;border-color:rgba(255,106,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 20px rgba(255,106,0,.18)}
+.pview .btn.fill:hover{background:rgba(255,106,0,.85);color:#fff;border-color:rgba(255,106,0,.9)}
+.pview .cvlist li:hover{background:rgba(255,106,0,.06)}
+.item .dl,.item .x{transition:background .25s ease,box-shadow .25s ease}
+.item .dl:hover{background:rgba(255,106,0,.8);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@media(hover:none){.btn:hover,.pcard:hover,.chips li:hover,.soc a:hover,.swcard a:hover .cov{transform:none}}
+@media(prefers-reduced-motion:reduce){.btn:hover,.pcard:hover,.chips li:hover,.soc a:hover{transform:none}}
+
+/* no scrollbar in the menu */
+nav .wrap{scrollbar-width:none;-ms-overflow-style:none;gap:.6rem}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a:not(.btn){padding:.3rem .7rem}
+nav .btn.sm{margin-left:.4rem}
+
+/* About Me typing animation */
+.two .typing{margin:0 0 1.1rem;font:800 clamp(1.25rem,3.4vw,1.8rem)/1.3 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;min-height:1.4em;max-width:none}
+.typing-pre{color:var(--fg)}
+.typing-text{color:var(--pop);overflow-wrap:anywhere}
+.typing-cursor{display:inline-block;width:3px;height:1.05em;margin-left:4px;vertical-align:-.12em;background:var(--pop);border-radius:2px;animation:caret 1s steps(1) infinite}
+@keyframes caret{0%,50%{opacity:1}50.01%,100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.typing-cursor{animation:none}}

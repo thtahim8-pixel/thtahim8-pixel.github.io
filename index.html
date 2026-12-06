@@ -37,6 +37,7 @@
     <h2>About me</h2>
     <div class="two">
       <div>
+        <p class="typing" aria-label="Computer Science Student, Web Developer, UI/UX Designer, Graphic Designer, Technology Enthusiast"><span class="typing-pre">I am a </span><span class="typing-text" id="typed" aria-hidden="true">Computer Science Student</span><span class="typing-cursor" aria-hidden="true"></span></p>
         <p>I am Tamijul Hossain Tahim, a passionate Computer Science and Technology student with an interest in Web Development, UI/UX Design, Graphic Design, and AI-powered creative tools.</p>
         <p>I enjoy creating modern websites, user-friendly interfaces, and creative digital content. I am continuously learning new technologies and improving my skills to build a successful career in the digital world.</p>
         <dl><dt>Location</dt><dd>South Haripur, Haripur, Feni, Bangladesh</dd><dt>Institute</dt><dd>Feni Computer Institute</dd><dt>Department</dt><dd>Computer Science and Technology</dd><dt>Program</dt><dd>Diploma in Engineering</dd></dl>
@@ -526,6 +527,23 @@ document.getElementById("cvf").addEventListener("change",async function(){
   btn.disabled=false;btn.textContent="+ Add CV";
   loadCV();
 });
+
+// About Me: auto typing animation
+(function(){
+  var el=document.getElementById("typed");if(!el)return;
+  var words=["Computer Science Student","Web Developer","UI/UX Designer","Graphic Designer","Technology Enthusiast"];
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){
+    var n=0;setInterval(function(){n=(n+1)%words.length;el.textContent=words[n];},2500);return;
+  }
+  var w=0,c=0,del=false;
+  function tick(){
+    var word=words[w],delay;
+    if(!del){c++;el.textContent=word.slice(0,c);delay=70+Math.random()*50;if(c===word.length){del=true;delay=1600;}}
+    else{c--;el.textContent=word.slice(0,c);delay=35;if(c===0){del=false;w=(w+1)%words.length;delay=350;}}
+    setTimeout(tick,delay);
+  }
+  el.textContent="";setTimeout(tick,500);
+})();
 
 // contact form: message goes straight to Gmail (Web3Forms)
 document.getElementById("msg").addEventListener("submit",async function(e){
