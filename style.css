@@ -4,12 +4,12 @@ html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 1.1rem/1.7 "Source Serif 4",Georgia,serif;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(118deg,transparent 0 52%,rgba(255,255,255,.035) 52% 70%,transparent 70%),linear-gradient(62deg,rgba(255,255,255,.025) 0 18%,transparent 18%),radial-gradient(40vmax 30vmax at 20% 30%,rgba(255,106,0,.10),transparent 70%),linear-gradient(#161616,#0e0e0e)}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::after{display:none;content:"";background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 h1,h2,h3,.sans,button,input,textarea{font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #2a2a2a}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(18,18,18,.94);border-bottom:1px solid #2a2a2a}
 nav .wrap{display:flex;align-items:center;gap:1.5rem;padding-top:.8rem;padding-bottom:.8rem;overflow-x:auto;white-space:nowrap;font:500 1rem "Bricolage Grotesque",sans-serif}
 nav b{font-weight:800;font-size:1.15rem;margin-right:auto;color:var(--pop)}.sm{padding:.3rem 1rem}
 nav a{text-decoration:none}nav a:hover{text-decoration:underline;text-underline-offset:5px}
@@ -225,7 +225,17 @@ body.admin #swup{display:none}
 
 /* colours change smoothly, the ring itself stays still */
 .circle::before{animation:ringhue 6s linear infinite}
-.circle::after{animation:ringhue2 6s linear infinite}
+.circle::after{animation:none}
 @keyframes ringhue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
 @keyframes ringhue2{from{filter:blur(30px) hue-rotate(0deg)}to{filter:blur(30px) hue-rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.circle::before,.circle::after{animation:none}}
+
+/* speed + CV page */
+.circle::after{filter:blur(18px);will-change:auto}
+.circle::before{will-change:filter}
+.pcard,.item,.swcard .cov{content-visibility:auto}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.cvlist{list-style:none;margin:0;padding:0}
+.cvlist li{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;padding:1rem 0;border-bottom:2px dashed #ccc}
+.cvlist .cvname{flex:1;min-width:160px;font:800 1.15rem "Bricolage Grotesque",sans-serif;color:#111;word-break:break-all}
+.cvlist .swempty{color:#777;border:0}
